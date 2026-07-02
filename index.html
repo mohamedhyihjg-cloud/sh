@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>أحلى يوم في حياتنا</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: linear-gradient(135deg, #ff6bcb, #9b5de5, #6e8efb);
+  font-family: 'Cairo', sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* الباسورد */
+#login {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(25px);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+input, button {
+  font-size: 21px;
+  padding: 15px;
+  border-radius: 50px;
+  width: 85%;
+  max-width: 360px;
+  margin: 12px;
+}
+input { background: rgba(255,255,255,0.2); color:#fff; text-align:center; }
+button { background:#ff4da6; color:#fff; font-weight:bold; }
+
+/* عنوان البداية */
+.header {
+  text-align: center;
+  padding: 60px 20px 30px;
+  font-size: clamp(26px, 6.2vw, 35px);
+  text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.days-counter {
+  font-size: clamp(17px, 4.2vw, 22px);
+  margin-top: 18px;
+  opacity: 0.95;
+  font-weight: 700;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.4);
+}
+
+/* الخريطة */
+.timeline {
+  position: relative;
+  padding: 20px 15px 100px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(to bottom, #ff4da6, #ffb3d1);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.heart {
+  position: absolute;
+  left: 50%;
+  font-size: 17px;
+  color: #ff3366;
+  transform: translateX(-50%);
+  z-index: 2;
+  animation: floatHeart 4s infinite ease-in-out;
+}
+@keyframes floatHeart {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-14px); }
+}
+
+/* العناصر */
+.item {
+  margin: 85px 0;
+  position: relative;
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(70px);
+  transition: all 0.9s ease;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.item.left { flex-direction: row; }
+.item.right { flex-direction: row-reverse; }
+.content-box {
+  background: rgba(255,255,255,0.17);
+  padding: 20px 24px;
+  border-radius: 20px;
+  max-width: 56%;
+  backdrop-filter: blur(10px);
+  font-size: clamp(15px, 3.6vw, 19.5px);
+  line-height: 1.85;
+}
+.image-content {
+  max-width: 56%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+}
+.image-content img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h2 style="font-size:30px;margin-bottom:25px;">أحلى يوم في حياتنا 💕</h2>
+  <input type="password" id="p" placeholder="••••••••">
+  <button onclick="check()">دخلي يا حبيبي</button>
+</div>
+
+<div id="main" style="display:none;">
+  <div class="header">
+    تعالي أحكيلك قصتنا 💕
+    <div class="days-counter" id="daysCounter"></div>
+  </div>
+ 
+  <div class="timeline">
+    <div class="line"></div>
+    <!-- قلوب -->
+    <div class="heart" style="top:8%;">❤️</div>
+    <div class="heart" style="top:15%;">💖</div>
+    <div class="heart" style="top:23%;">❤️</div>
+    <div class="heart" style="top:31%;">💕</div>
+    <div class="heart" style="top:39%;">❤️</div>
+    <div class="heart" style="top:47%;">💖</div>
+    <div class="heart" style="top:55%;">❤️</div>
+    <div class="heart" style="top:63%;">💕</div>
+    <div class="heart" style="top:71%;">❤️</div>
+    <div class="heart" style="top:79%;">💖</div>
+    <div class="heart" style="top:87%;">❤️</div>
+    <div class="heart" style="top:95%;">💕</div>
+
+    <!-- 1 -->
+    <div class="item left">
+      <div class="content-box">
+        دي الصورة دي كنت قبلها وأخدت خطوة إني أعرفك إني بحبك وفعلاً عملت كده<br><br>
+        بعت مع حبيبة تقولك وأنتي ساعتها قولتها إنك معجبة وجبتلك شوكولاتة وأنتي جبتليلي ساعة
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/o7a2om.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="item left">
+      <div class="content-box">
+        وده العيد اللي شوفنا بعض فيه كنت لبس كده<br><br>
+        كنت مبسوط أوي إني شوفتك ورجعت علشان أشوفك
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/gc6iew.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="item left">
+      <div class="content-box">
+        ودي الرحلة اللي أنا اتسرعت فيها وكنت حمار<br><br>
+        بس برضو في الرحلة دي كنت عاوز أكلمك وقولت لإبراهيم، بس ما عرفتش أوصلك..<br>
+        ومن يوميها قولت والله لتبقي مراتي وحاولت أكلمك
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/juoen9.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="item left">
+      <div class="content-box">
+        يوم 21/11/2023 ده كان أحسن يوم في حياتي إني خدت قرار وبعتليك<br><br>
+        وأنا فاكر اليوم ده وصلت للأكونت بتاعي وبعتلك نقطة، ولما رديتي قولتلك أنا آسف واتكلمنا بعدها..<br>
+        قوم قولتلك بحبك وخليتك تقوليها منك برضو..<br>
+        زنان بس والله بحبك أوي يا توتي ❤️
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/dvvr0t.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="item left">
+      <div class="content-box">
+        قولتلي حطها خليفيه وحطتها..<br><br>
+        بس والله كانت حلوه أوي أوي
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/ravy7d.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="item left">
+      <div class="content-box">
+        في عيد ميلادي الأول مع بعض جبتليلي التيشرت ده..<br><br>
+        بجد كان موت الموت والفيت مظبوط أوي عليا، كنت مبسوط بيه أوي
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/931jrx.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="item left">
+      <div class="content-box">
+        وجبتي دي كمان وكانت جميلة أوي والله ما كنا بنقلعهم
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/urg8ee.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="item left">
+      <div class="content-box">
+        ودي كمان كانت موت
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/94gvq5.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="item left">
+      <div class="content-box">
+        وأهم وأحسن حاجة يا حبيبي كانت دي..<br><br>
+        بجد فيها نفس الريحة اللي أنتي بتحطيها وفرحتني موت موت موت
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/gzu2jd.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="item left">
+      <div class="content-box">
+        وأنا ساعتها جبتليك دول من بنها وأنا راجع من التمرين مكسور..<br>
+        بس قولت لازم أجيبلها حاجة
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/d906or.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- باقي الأجزاء -->
+    <div class="item left">
+      <div class="content-box">
+        وفي اليوم ده اتكسرت بعدها اهو اتكسرت
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/k5wc3z.jpeg" alt="">
+      </div>
+    </div>
+
+    <div class="item left">
+      <div class="content-box">
+        أول مقابلة لينا وكانت حاجة كده ملهاش وصف..<br>
+        من كتر الجمال اللي كان فيها بجد كانت حاجة جميلة أوي
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/3ifll4.jpeg" alt="">
+      </div>
+    </div>
+
+    <div class="item left">
+      <div class="content-box">
+        حصل شويه مشاكل جبتليك دي وكانت جميلة أوي أوي والله
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/di0yu7.jpeg" alt="">
+      </div>
+    </div>
+
+    <div class="item left">
+      <div class="content-box">
+        وساعتها جيتيلي أنا الأغنية دي وكانت موت في الوقت ده..<br>
+        وفيها بوسة وكمان في خروجة في الوقت ده بس ما لقيتش ليها صور
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/52td1o.jpeg" alt="">
+      </div>
+    </div>
+
+    <div class="item left">
+      <div class="content-box">
+        وساعتها كنتي لسه لبسه الخمار بقاليك شويه..<br>
+        وبجد كان من أحسن القرارات وكان جميل أوي أوي عليكي يا حبيبي..<br>
+        كنت فرحان أوي بيكي ساعتها ولحد دلوقتي فرحان بيكي والله
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/3197zj.jpeg" alt="">
+      </div>
+    </div>
+
+    <div class="item left">
+      <div class="content-box">
+        وفي عيد ميلادي جبتيلي الطقم ده وكان موت عليا..<br>
+        والمصحف والسلسلة (كنت بحط الفون فيها لما كنت في أيام ثالثة إعدادي)
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/o1a7xw.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- الجزء الأخير -->
+    <div class="item left">
+      <div class="content-box">
+        أول خروجة لينا في أوله ثانوي كانت موت والله..<br>
+        واتصورنا كتير مع بعض وبعدها كلت من إيدك أحسن مكرونة في حياتي..<br>
+        تاني خروجة وكلنا شورما من إيدك وهربنا من درس حمادة..<br>
+        وساعتها قلبت منك الخاتم ده عقبال الشبكة
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/a6pard.jpeg" alt="">
+      </div>
+    </div>
+
+    <div class="item left">
+      <div class="content-box">
+        ودي المعلقة اللي كلت بيها أول مرة من إيدك المكرونة
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/onafqv.jpeg" alt="">
+      </div>
+    </div>
+
+    <div class="item left">
+      <div class="content-box">
+        وبعد كده لبستي أحلي حاجة في الدنيا..<br>
+        ده بقى أحسن قرار والله ثبتيك عليه يا حبيبي..<br>
+        شفت الجمال بسم الله ما شاء الله
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/1ajic8.jpeg" alt="">
+      </div>
+    </div>
+
+    <div class="item left">
+      <div class="content-box">
+        أول خروجة بعد الخمار الطويل كانت موت والله
+      </div>
+    </div>
+    <div class="item right">
+      <div class="image-content">
+        <img src="https://files.catbox.moe/8i5pli.jpeg" alt="">
+      </div>
+    </div>
+
+    <!-- الخاتمة -->
+    <div class="item left">
+      <div class="content-box" style="max-width:92%;margin-top:60px;">
+        يارب يكون كل اللي فات عجبك يا نور عيني ❤️<br><br>
+        بحبك أوي وما أقدر أستغني عنك أبداً..<br>
+        ولسه هنعيش أيام أجمل كتير إن شاء الله<br>
+          ديما مع بعض ومش نشمت فينا حد أبداً يا حبيبتي يارب السلسه و الانسيال و
+ الخاتم يعجبوكي انتي قولتلي عجبني و انا عمري ما اخلي 
+نفسيك في حاجه  💕
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://files.catbox.moe/qgodng.mp4" type="audio/mp4">
+</audio>
+
+<script>
+function calculateDays() {
+  const startDate = new Date('2023-11-21');
+  const today = new Date();
+  const diffTime = Math.abs(today - startDate);
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  document.getElementById('daysCounter').innerHTML = 
+    `يوم ${diffDays} مع بعض و لحد اخر العمر مكمالين مع بعض يا شهوده 💕`;
+}
+
+function check(){
+  if(document.getElementById('p').value === "21112023"){
+    document.getElementById('login').style.display = "none";
+    document.getElementById('main').style.display = "block";
+    document.getElementById('bgMusic').play().catch(() => {});
+    calculateDays();
+    startAnimations();
+  } else {
+    alert("الباسوورد غلط ❤️");
+  }
+}
+
+function startAnimations() {
+  const items = document.querySelectorAll('.item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, index * 130);
+      }
+    });
+  }, { threshold: 0.28 });
+  items.forEach(item => observer.observe(item));
+}
+</script>
+</body>
+</html>
